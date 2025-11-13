@@ -2,6 +2,9 @@
 
 This repository contains the Weather Dashboard project for the Infosys Internship 2025.
 
+Intro Link : [Link Text](https://climatescope-infosys-project-deploy-lhcxdkyjpdiudv2svse4jg.streamlit.app/)
+Application Link : [Link Text](https://climatescope-infosys-project-deploy-lhcxdkyjpdiudv2svse4jg.streamlit.app/Home)
+
 ## Prerequisites
 
 Make sure you have the following installed:

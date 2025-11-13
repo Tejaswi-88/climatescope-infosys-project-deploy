@@ -43,23 +43,67 @@ df["Day"] = df["date"].dt.day
 
 
 # ===============================
-# 🎨 Sidebar Styling
+# 🎨 Styled Sidebar Navigation
 # ===============================
 st.markdown(
     """
     <style>
+    /* Sidebar background with subtle gradient */
     [data-testid="stSidebar"] {
         background: linear-gradient(180deg, #000000, #1A1A1A);
         color: #F2F2F2;
         box-shadow: 0 0 15px rgba(255,0,0,0.2);
     }
+
+    /* NAV header - bold red */
     [data-testid="stSidebarNav"]::before {
         content: "🧭 NAVIGATION";
         font-size: 20px !important;
         font-weight: 700 !important;
         color: #FF3B3B !important;
-        margin: 6px 8px 4px 8px !important;
+        margin-bottom: 2px;
         display: block;
+        margin: 6px 8px 4px 8px !important;
+        letter-spacing: 0.6px;
+    }
+
+    /* Remove default top spacing from nav list */
+    [data-testid="stSidebarNav"] ul:first-of-type {
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+    }
+
+    /* Hide original app label */
+    [data-testid="stSidebarNav"] ul li:first-child div {
+        visibility: hidden !important;
+        height: 0 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        border: none !important;
+    }
+
+
+    /* Nav items */
+    [data-testid="stSidebarNav"] ul li div {
+        margin: 3px 6px !important;
+        padding: 6px 10px !important;
+        border-radius: 8px;
+        font-size: 15.5px !important;
+        background: rgba(255,255,255,0.02) !important;
+        color: #F2F2F2 !important;
+    }
+
+    /* Reduce list container padding */
+    [data-testid="stSidebarNav"] ul {
+        padding-top: 0 !important;
+        margin-top: 0 !important;
+    }
+
+    /* Hover + active states */
+    [data-testid="stSidebarNav"] ul li div:hover {
+        background: rgba(255,59,59,0.15) !important;
+        color: #FF6666 !important;
+        transform: translateX(4px);
     }
     [data-testid="stSidebarNav"] ul li div[data-selected="true"] {
         background: rgba(255,59,59,0.2) !important;
@@ -71,7 +115,6 @@ st.markdown(
     """,
     unsafe_allow_html=True,
 )
-
 # ============================
 # Page Config
 # ============================

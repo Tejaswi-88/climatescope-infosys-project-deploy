@@ -270,69 +270,6 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 
-
-# ============================
-# KPI Metrics Table with AQI Category Filter
-# ============================
-styled_header("Key Metrics for Selected Locations")
-
-# Define NAQI Ranges
-naqi_ranges = [
-    {"AQI Category": "Good", "PM2.5_min": 0, "PM2.5_max": 30, "PM10_min": 0, "PM10_max": 50, "Color": "#2ecc71"},
-    {"AQI Category": "Satisfactory", "PM2.5_min": 31, "PM2.5_max": 60, "PM10_min": 51, "PM10_max": 100, "Color": "#f1c40f"},
-    {"AQI Category": "Moderately Polluted", "PM2.5_min": 61, "PM2.5_max": 90, "PM10_min": 101, "PM10_max": 250, "Color": "#e67e22"},
-    {"AQI Category": "Poor", "PM2.5_min": 91, "PM2.5_max": 120, "PM10_min": 251, "PM10_max": 350, "Color": "#e74c3c"},
-    {"AQI Category": "Very Poor", "PM2.5_min": 121, "PM2.5_max": 250, "PM10_min": 351, "PM10_max": 430, "Color": "#8e44ad"},
-    {"AQI Category": "Severe", "PM2.5_min": 251, "PM2.5_max": float('inf'), "PM10_min": 431, "PM10_max": float('inf'), "Color": "#7f0000"},
-]
-
-# Helper function to classify AQI Category
-def get_aqi_category(pm25, pm10):
-    for r in naqi_ranges:
-        if r["PM2.5_min"] <= pm25 <= r["PM2.5_max"] or r["PM10_min"] <= pm10 <= r["PM10_max"]:
-            return r["AQI Category"], r["Color"]
-    return "Unknown", "#95a5a6"  # grey for unknown
-
-# AQI Category filter
-categories = ["All"] + [r["AQI Category"] for r in naqi_ranges]
-status_filter = st.radio("Filter by AQI Category:", categories, horizontal=True)
-
-# Prepare KPI table
-metrics_list = []
-for loc in selected_locations:
-    loc_df = df_filtered[df_filtered['location_name'] == loc]
-    avg_aqi = loc_df['air_quality_us-epa-index'].mean()
-    avg_pm25 = loc_df['air_quality_PM2.5'].mean()
-    avg_pm10 = loc_df['air_quality_PM10'].mean()
-    avg_humidity = loc_df['humidity'].mean()
-    lat = loc_df['latitude'].mean() if 'latitude' in loc_df.columns else None
-    lon = loc_df['longitude'].mean() if 'longitude' in loc_df.columns else None
-
-    aqi_category, color = get_aqi_category(avg_pm25, avg_pm10)
-
-    # Apply filter
-    if status_filter == "All" or status_filter == aqi_category:
-        metrics_list.append({
-            "Location": loc,
-            "Avg AQI": f"{avg_aqi:.2f}",
-            "PM2.5 (µg/m³)": f"{avg_pm25:.2f}",
-            "PM10 (µg/m³)": f"{avg_pm10:.2f}",
-            "AQI Category": aqi_category,
-            "Humidity (%)": f"{avg_humidity:.2f}",
-            "Latitude": lat,
-            "Longitude": lon,
-            "Color": color
-        })
-
-metrics_df = pd.DataFrame(metrics_list)
-
-# Display KPI Table
-st.dataframe(
-    metrics_df[["Location", "Avg AQI", "PM2.5 (µg/m³)", "PM10 (µg/m³)", "AQI Category", "Humidity (%)"]],
-    use_container_width=True
-)
-
-
 # ============================
 # Most Polluted & Least Polluted Locations
 # ============================
